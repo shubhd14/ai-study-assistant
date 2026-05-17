@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About - AI Study Assistant</title>
+
+  <!-- PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    /* 🔥 NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffd700;
+    }
+
+    #themeToggle {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background: white;
+    }
+
+    h1 {
+      margin-top: 25px;
+    }
+
+    p {
+      opacity: 0.85;
+    }
+
+    /* GLASS CONTAINER */
+    .wrapper {
+      max-width: 1100px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(14px);
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 20px;
+    }
+
+    /* CARD */
+    .card {
+      width: 250px;
+      height: 350px;
+      perspective: 1000px;
+    }
+
+    .inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover .inner {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* FRONT */
+    .front {
+      background: white;
+      color: black;
+    }
+
+    .front img {
+      width: 90px;
+      margin-bottom: 10px;
+    }
+
+    /* BACK */
+    .back {
+      background: #1e1e2f;
+      transform: rotateY(180deg);
+      padding: 15px;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .back h3 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #00f2fe;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .back button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: white;
+    }
+
+    /* 🌙 DARK MODE */
+    .dark {
+      background: #121212;
+      color: white;
+    }
+
+    .dark .navbar {
+      background: rgba(255,255,255,0.05);
+    }
+
+    .dark .wrapper {
+      background: rgba(255,255,255,0.05);
+    }
+
+    .dark .front {
+      background: #1e1e1e;
+      color: white;
+    }
+
+    .dark .back {
+      background: #2a2a2a;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔥 NAVBAR -->
+  <div class="navbar">
+    <div class="logo">🎓 AI Assistant</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="help.html">Help</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Signup</a>
+      <button id="themeToggle">🌙</button>
+    </div>
+  </div>
+
+  <h1>📚 About AI Study Assistant</h1>
+  <p>Explore features by flipping the cards 👇</p>
+
+  <div class="wrapper">
+    <div class="container">
+
+      <!-- CHAT -->
+      <div class="card">
+        <div class="inner">
+          <div class="front">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png"/>
+            <h2>💬 Chat AI</h2>
+          </div>
+          <div class="back">
+            <h3>Chat AI</h3>
+            <p>Ask any topic and get instant AI-generated answers.</p>
+            <p>✔ Simple explanations</p>
+            <p>✔ Real-time responses</p>
+            <p>✔ Useful for quick learning</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTES -->
+      <div class="card">
+        <div class="inner">
+          <div class="front">
+            <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png"/>
+            <h2>📚 Notes</h2>
+          </div>
+          <div class="back">
+            <h3>Notes Generator</h3>
+            <p>Convert any topic into structured notes.</p>
+            <p>✔ Bullet points</p>
+            <p>✔ Easy revision</p>
+            <p>✔ Exam ready format</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="card">
+        <div class="inner">
+          <div class="front">
+            <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png"/>
+            <h2>🧠 Quiz</h2>
+          </div>
+          <div class="back">
+            <h3>Quiz Generator</h3>
+            <p>Generate MCQs instantly from any topic.</p>
+            <p>✔ 5+ questions</p>
+            <p>✔ Answers included</p>
+            <p>✔ Practice for exams</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ELI5 -->
+      <div class="card">
+        <div class="inner">
+          <div class="front">
+            <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png"/>
+            <h2>👶 Simple Mode</h2>
+          </div>
+          <div class="back">
+            <h3>ELI5 Mode</h3>
+            <p>Explain complex topics like you're 5 years old.</p>
+            <p>✔ Very simple language</p>
+            <p>✔ Easy understanding</p>
+            <p>✔ Beginner friendly</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔥 PDF CARD -->
+      <div class="card">
+        <div class="inner">
+          <div class="front">
+            <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png"/>
+            <h2>📄 PDF Export</h2>
+          </div>
+          <div class="back">
+            <h3>PDF Generator</h3>
+            <p>Download all features as a PDF.</p>
+            <p>✔ Offline access</p>
+            <p>✔ Easy sharing</p>
+            <p>✔ Revision friendly</p>
+            <button onclick="downloadPDF()">Download</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+      toggleBtn.innerText = "☀️";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+        toggleBtn.innerText = "☀️";
+      } else {
+        localStorage.setItem("theme", "light");
+        toggleBtn.innerText = "🌙";
+      }
+    });
+
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      let y = 10;
+      doc.text("AI Study Assistant Features", 10, y);
+
+      y += 10;
+
+      document.querySelectorAll(".card").forEach((card, i) => {
+        const title = card.querySelector(".front h2").innerText;
+        const details = card.querySelector(".back").innerText;
+
+        doc.text(`${i + 1}. ${title}`, 10, y);
+        y += 7;
+
+        const text = doc.splitTextToSize(details, 180);
+        doc.text(text, 10, y);
+        y += text.length * 6 + 5;
+      });
+
+      doc.save("AI_Assistant.pdf");
+    }
+  </script>
+
+</body>
+</html>

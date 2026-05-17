@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Help - AI Assistant</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI';
+      margin: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-align: center;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 30px;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .nav-links a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+    }
+     .nav-links a:hover {
+      color: #ffd700;
+    }
+
+
+    h1 {
+      margin: 20px;
+    }
+
+    .accordion {
+      width: 80%;
+      margin: auto;
+    }
+
+    .item {
+      background: white;
+      color: black;
+      margin: 10px 0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .title {
+      padding: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #4f46e5;
+      color: white;
+    }
+
+    .content {
+      display: none;
+      padding: 15px;
+      text-align: left;
+    }
+
+    .item.active .content {
+      display: block;
+    }
+    /* Toggle Button */
+#themeToggle {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: white;
+}
+
+/* 🌙 DARK MODE */
+.dark {
+  background: #121212;
+  color: white;
+}
+
+.dark .navbar {
+  background: rgba(255,255,255,0.05);
+}
+
+.dark .item {
+  background: #1e1e1e;
+  color: white;
+}
+
+.dark .title {
+  background: #333;
+}
+
+  </style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div>🎓 AI Assistant</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+    <button id="themeToggle">🌙</button>
+  </div>
+</div>
+
+<h1>🆘 Help & Guide</h1>
+
+<div class="accordion">
+
+  <div class="item">
+    <div class="title">📌 How to Use</div>
+    <div class="content">
+      <p>1. Enter topic</p>
+      <p>2. Choose mode (Chat / Notes / Quiz / ELI5)</p>
+      <p>3. Click button</p>
+      <p>4. View result</p>
+      <p>5. Download PDF</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="title">✨ Features</div>
+    <div class="content">
+      <p>💬 Chat - Explanation</p>
+      <p>📝 Notes - Bullet points</p>
+      <p>❓ Quiz - MCQs</p>
+      <p>👶 ELI5 - Simple explanation</p>
+      <p>📄 PDF - Download</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="title">⚠️ Common Issues</div>
+    <div class="content">
+      <p>AI busy → Try again later</p>
+      <p>No response → Check internet</p>
+      <p>Slow → Retry</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="title">📞 Contact</div>
+    <div class="content">
+      <p>Email: support@aiassistant.com</p>
+      <p>Phone: 1234567890</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const items = document.querySelectorAll(".item");
+
+  items.forEach(item => {
+    item.querySelector(".title").addEventListener("click", () => {
+      item.classList.toggle("active");
+    });
+  });
+  const toggleBtn = document.getElementById("themeToggle");
+
+// load saved theme
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+  toggleBtn.innerText = "☀️";
+}
+
+// toggle
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  if (document.body.classList.contains("dark")) {
+    localStorage.setItem("theme", "dark");
+    toggleBtn.innerText = "☀️";
+  } else {
+    localStorage.setItem("theme", "light");
+    toggleBtn.innerText = "🌙";
+  }
+});
+</script>
+
+</body>
+</html>

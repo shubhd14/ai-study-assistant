@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Study Assistant</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    /* 🔥 NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffd700;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .hero img {
+      width: 120px;
+      margin-bottom: 10px;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .btn-group {
+      margin-top: 15px;
+    }
+
+    button {
+      margin: 6px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      color: white;
+       background: rgba(255,255,255,0.2);
+       backdrop-filter: blur(5px);
+       color: white;
+       border: 1px solid rgba(255,255,255,0.3);
+       transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .card {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 15px;
+      background: white;
+      color: black;
+      text-align: left;
+    }
+
+    .question {
+      background: #eef2ff;
+      border-left: 6px solid #4f46e5;
+      font-weight: bold;
+    }
+
+    .answer h1, .answer h2 {
+      color: #4f46e5;
+    }
+
+    .loading {
+      text-align: center;
+      color: gray;
+    }
+    /* DARK MODE */
+.dark {
+  background: #121212;
+  color: white;
+}
+
+.dark .navbar {
+  background: rgba(255,255,255,0.05);
+}
+
+.dark .container {
+  background: rgba(255,255,255,0.05);
+}
+
+.dark textarea {
+  background: #1e1e1e;
+  color: white;
+}
+
+.dark .card {
+  background: #1e1e1e;
+  color: white;
+}
+
+.dark button {
+  background: linear-gradient(to right, #333, #555);
+  color: white;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔥 NAVBAR -->
+  <div class="navbar">
+    <div class="logo">🎓 AI Assistant</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="about.html">About</a>
+      <a href="help.html">Help</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Signup</a>
+      <button id="themeToggle">🌙</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png"/>
+    <h1>AI Study Assistant</h1>
+    <p>Ask anything, learn everything 🚀</p>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+
+    <textarea id="input" placeholder="Enter your topic..."></textarea>
+
+    <div class="btn-group">
+      <button onclick="send('chat')">💬 Ask</button>
+      <button onclick="send('notes')">📚 Notes</button>
+      <button onclick="send('quiz')">🧠 Quiz</button>
+      <button onclick="send('eli5')">👶 Kid</button>
+      <button onclick="downloadPDF()">📄 PDF</button>
+    </div>
+
+    <div id="questionBox" class="card question" style="display:none;"></div>
+    <div id="answerBox" class="card answer">Response will appear here...</div>
+
+  </div>
+
+  <script>
+    async function send(type) {
+      const message = document.getElementById("input").value;
+
+      if (!message) return alert("Enter a topic first!");
+
+      document.getElementById("questionBox").style.display = "block";
+      document.getElementById("questionBox").innerText = "🧠 You: " + message;
+
+      document.getElementById("answerBox").innerHTML =
+        "<p class='loading'>🤖 AI is thinking...</p>";
+
+      const res = await fetch("http://localhost:5000/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message, type })
+      });
+
+      const data = await res.json();
+
+      document.getElementById("answerBox").innerHTML = marked.parse(data.reply);
+    }
+
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      const text = document.getElementById("answerBox").innerText;
+
+      doc.text(text, 10, 10);
+      doc.save("notes.pdf");
+    }
+     const toggleBtn = document.getElementById("themeToggle");
+
+  // ✅ Apply saved theme on load
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    if (toggleBtn) toggleBtn.innerText = "☀️";
+  }
+
+  // ✅ Toggle theme
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+        toggleBtn.innerText = "☀️";
+      } else {
+        localStorage.setItem("theme", "light");
+        toggleBtn.innerText = "🌙";
+      }
+});
+  }
+  </script>
+
+</body>
+</html>
